@@ -641,6 +641,7 @@ html.print .hc[data-k="s"] .hb{animation:none;}
     <symbol id="i-champagne" viewBox="0 0 24 24"><path d="M7.4 3h5.2l-.4 5.6a2.2 2.2 0 01-4.4 0z"/><path d="M10 10.8v7.6M7.6 21h4.8"/><path d="M16.6 5.2l2.6 1.2-1.9 5a2.1 2.1 0 01-3.9-1.5z"/><path d="M15.6 12.3l-2 6.6M12.2 20.6l3.4 1"/><path d="M19 2.6l.4-.9M20.6 3.6l.9-.5"/></symbol>
     <symbol id="i-dinner" viewBox="0 0 24 24"><path d="M6 3v5a2 2 0 002 2 2 2 0 002-2V3M8 3v18"/><path d="M17.5 3c-1.7 0-2.8 2.1-2.8 5s1.1 4.2 2.8 4.2V21"/></symbol>
     <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5.6l10-2.2V16"/><circle cx="6.8" cy="18" r="2.3"/><circle cx="16.8" cy="16" r="2.3"/><path d="M9 9.2l10-2.2"/></symbol>
+    <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3.5 12h17a8.5 8.5 0 01-17 0z"/><path d="M8.5 20.5h7"/><path d="M9 3.8c-1 1.2 1 2.3 0 3.6M12.5 3c-1 1.2 1 2.3 0 3.6M16 3.8c-1 1.2 1 2.3 0 3.6"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.6 14.6A7.9 7.9 0 119.4 4.4a6.3 6.3 0 0010.2 10.2z"/><path d="M17 3.6v2.6M15.7 4.9h2.6M20.4 8.6v1.8M19.5 9.5h1.8"/></symbol>
     <symbol id="i-car" viewBox="0 0 24 24"><path d="M4.5 16.5V13l1.9-4.4A1.8 1.8 0 018.1 7.5h7.8a1.8 1.8 0 011.7 1.1l1.9 4.4v3.5z"/><path d="M4.5 13h15M4.5 16.5v2M19.5 16.5v2"/><circle cx="8" cy="14.8" r=".6"/><circle cx="16" cy="14.8" r=".6"/></symbol>
     <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.8" y="8.6" width="16.4" height="4" rx="1"/><path d="M5.3 12.6v8h13.4v-8M12 8.6v12"/><path d="M12 8.6C10.6 5.4 7.4 4.8 7.4 6.8S10 8.6 12 8.6zm0 0c1.4-3.2 4.6-3.8 4.6-1.8S14 8.6 12 8.6z"/></symbol>
@@ -874,6 +875,46 @@ html.print .hc[data-k="s"] .hb{animation:none;}
     <div class="faq" id="faqList"></div>
   </section>
 
+  <!-- UN REGALO, SI QUIERES -->
+  <svg class="waves" viewBox="0 0 360 58" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C70 46 118 2 190 24S302 44 360 14V58H0Z" fill="#6B7A54" fill-opacity=".5"/><path d="M0 34C62 12 112 54 182 34S302 12 360 30V58H0Z" fill="#34402C"/></svg>
+  <section class="gift" aria-labelledby="t-gift">
+    <div class="gift-deco" style="right:-14px;bottom:-10px;width:120px;transform:rotate(-12deg)" aria-hidden="true"><img alt="" data-branch="giftLine"></div>
+    <div class="gift-deco" style="left:-20px;top:30px;width:90px;transform:scaleX(-1) rotate(-160deg)" aria-hidden="true"><img alt="" data-branch="giftLine2"></div>
+    <div class="gift-ic rv"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg></div>
+    <h2 class="sec-title" id="t-gift" data-t="gift.title"></h2>
+    <div class="sec-orn rv" aria-hidden="true"><i></i><svg class="i"><use href="#i-sprig"/></svg><i></i></div>
+    <p class="gift-text rv" data-t="gift.text"></p>
+    <!-- 💳 Datos bancarios: se editan en CONTENT.bank -->
+    <!-- 💳 Pago con tarjeta: se activa al poner el enlace en CONTENT.payment.url -->
+    <p class="ways-lbl rv" data-t="gift.waysL"></p>
+    <div class="ways rv" id="ways">
+      <button class="way" id="wayCard" type="button" hidden>
+        <span class="way-ic"><svg class="i" aria-hidden="true"><use href="#i-card"/></svg></span>
+        <span class="way-t"><b data-t="gift.cardT"></b><small data-t="gift.cardS"></small></span>
+        <svg class="i way-go" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+      </button>
+      <button class="way" id="wayBank" type="button" aria-controls="bankBox">
+        <span class="way-ic"><svg class="i" aria-hidden="true"><use href="#i-bank"/></svg></span>
+        <span class="way-t"><b data-t="gift.bankT"></b><small data-t="gift.bankS"></small></span>
+        <svg class="i way-go" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+      </button>
+    </div>
+    <div class="bank locked rv" id="bankBox">
+      <div class="bank-veil">
+        <dl id="bankList"></dl>
+        <button class="btn btn-ghost reveal-btn" id="revealBtn" type="button"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg><span data-t="gift.reveal"></span></button>
+      </div>
+      <button class="btn btn-primary copy-btn" id="copyBtn" type="button">
+        <svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>
+        <span class="lbl-copy" data-t="gift.copy"></span>
+        <span class="lbl-done" data-t="gift.copiedShort"></span>
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="display:none" id="copyCk"><path class="ck" d="M5 12.6l4.4 4.4L19 7.4"/></svg>
+      </button>
+      <p class="copy-note" id="copyNote" aria-live="polite" data-t="gift.note"></p>
+    </div>
+  </section>
+  <svg class="waves flip" viewBox="0 0 360 58" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C70 46 118 2 190 24S302 44 360 14V58H0Z" fill="#6B7A54" fill-opacity=".5"/><path d="M0 34C62 12 112 54 182 34S302 12 360 30V58H0Z" fill="#34402C"/></svg>
+
   <!-- CONFIRMA TU ASISTENCIA -->
   <section class="sec" aria-labelledby="t-rsvp" style="padding-top:40px">
     <div class="edge" style="left:-22px;bottom:30px;width:88px;transform:scaleY(-1) rotate(-4deg)" aria-hidden="true"><img alt="" data-branch="edge3"></div>
@@ -926,46 +967,6 @@ html.print .hc[data-k="s"] .hb{animation:none;}
       </div>
     </div>
   </section>
-
-  <!-- UN REGALO, SI QUIERES -->
-  <svg class="waves" viewBox="0 0 360 58" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C70 46 118 2 190 24S302 44 360 14V58H0Z" fill="#6B7A54" fill-opacity=".5"/><path d="M0 34C62 12 112 54 182 34S302 12 360 30V58H0Z" fill="#34402C"/></svg>
-  <section class="gift" aria-labelledby="t-gift">
-    <div class="gift-deco" style="right:-14px;bottom:-10px;width:120px;transform:rotate(-12deg)" aria-hidden="true"><img alt="" data-branch="giftLine"></div>
-    <div class="gift-deco" style="left:-20px;top:30px;width:90px;transform:scaleX(-1) rotate(-160deg)" aria-hidden="true"><img alt="" data-branch="giftLine2"></div>
-    <div class="gift-ic rv"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg></div>
-    <h2 class="sec-title" id="t-gift" data-t="gift.title"></h2>
-    <div class="sec-orn rv" aria-hidden="true"><i></i><svg class="i"><use href="#i-sprig"/></svg><i></i></div>
-    <p class="gift-text rv" data-t="gift.text"></p>
-    <!-- 💳 Datos bancarios: se editan en CONTENT.bank -->
-    <!-- 💳 Pago con tarjeta: se activa al poner el enlace en CONTENT.payment.url -->
-    <p class="ways-lbl rv" data-t="gift.waysL"></p>
-    <div class="ways rv" id="ways">
-      <button class="way" id="wayCard" type="button" hidden>
-        <span class="way-ic"><svg class="i" aria-hidden="true"><use href="#i-card"/></svg></span>
-        <span class="way-t"><b data-t="gift.cardT"></b><small data-t="gift.cardS"></small></span>
-        <svg class="i way-go" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-      </button>
-      <button class="way" id="wayBank" type="button" aria-controls="bankBox">
-        <span class="way-ic"><svg class="i" aria-hidden="true"><use href="#i-bank"/></svg></span>
-        <span class="way-t"><b data-t="gift.bankT"></b><small data-t="gift.bankS"></small></span>
-        <svg class="i way-go" aria-hidden="true"><use href="#i-chevron-down"/></svg>
-      </button>
-    </div>
-    <div class="bank locked rv" id="bankBox">
-      <div class="bank-veil">
-        <dl id="bankList"></dl>
-        <button class="btn btn-ghost reveal-btn" id="revealBtn" type="button"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg><span data-t="gift.reveal"></span></button>
-      </div>
-      <button class="btn btn-primary copy-btn" id="copyBtn" type="button">
-        <svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>
-        <span class="lbl-copy" data-t="gift.copy"></span>
-        <span class="lbl-done" data-t="gift.copiedShort"></span>
-        <svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="display:none" id="copyCk"><path class="ck" d="M5 12.6l4.4 4.4L19 7.4"/></svg>
-      </button>
-      <p class="copy-note" id="copyNote" aria-live="polite" data-t="gift.note"></p>
-    </div>
-  </section>
-  <svg class="waves flip" viewBox="0 0 360 58" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22C70 46 118 2 190 24S302 44 360 14V58H0Z" fill="#6B7A54" fill-opacity=".5"/><path d="M0 34C62 12 112 54 182 34S302 12 360 30V58H0Z" fill="#34402C"/></svg>
 
   <!-- DESPEDIDA -->
   <footer class="closing" id="closing">
@@ -1078,11 +1079,13 @@ const CONTENT = {
     og: 'assets/og.jpg',
     ics: '../assets/boda-yocelyn-victor.ics'
   },
-  timeline: [ // solo inicio y término tienen hora; vacío = se muestra el momento sin horario
-    { time: '17:15', title: 'Recepción', desc: 'Inicio del cóctel de bienvenida', icon: 'champagne' },
-    { time: '', title: 'Ceremonia', desc: 'Ubícate en tu fila asignada', icon: 'rings' },
-    { time: '', title: 'Cena', desc: 'Cena de tres tiempos', icon: 'dinner' },
+  timeline: [ // horarios referenciales de Piano Piano (dic 2026); vacío = se muestra el momento sin horario
+    { time: '17:15', title: 'Recepción', desc: 'Llegada de invitados — te esperamos hasta las 17:30', icon: 'pin' },
+    { time: '18:00', title: 'Ceremonia', desc: 'Civil y simbólica · Ubícate en tu fila asignada', icon: 'rings' },
+    { time: '18:30', title: 'Cóctel', desc: 'Bocados, bebestibles y fotos con los novios', icon: 'champagne' },
+    { time: '19:30', title: 'Cena', desc: 'Brindis y cena de tres tiempos', icon: 'dinner' },
     { time: '', title: 'Fiesta', desc: 'Comienza el baile y la música', icon: 'music' },
+    { time: '', title: 'Trasnoche', desc: 'Consomé para recargar energías', icon: 'bowl' },
     { time: '01:30', title: 'Cierre', desc: 'Fin de la fiesta — Gracias por asistir', icon: 'moon' }
   ],
   faq: [
@@ -1124,14 +1127,14 @@ const CONTENT = {
       yes: 'Y dijimos que sí.' },
     celebration: {
       title: 'La celebración',
-      whenK: 'Cuándo', whenV: 'Sábado 10 de abril de 2027', whenS: 'La recepción es a las 17:15 hrs',
+      whenK: 'Cuándo', whenV: 'Sábado 10 de abril de 2027', whenS: 'Recepción 17:15 · Ceremonia 18:00 hrs',
       gcal: 'Agregar a Google Calendar', ics: 'Apple Calendar / Outlook',
       whereK: 'Dónde', whereV: 'Centro de Eventos Piano Piano', whereS: 'Lonquén Sur 20900, Talagante',
       gmaps: 'Google Maps', waze: 'Waze', amaps: 'Apple Maps',
       dressK: 'Dress Code', dressV: 'Formal · Semiformal', dressS: 'Toca para ver el detalle',
       dressDetail: 'Adultos y niños deben asistir con vestimenta formal o semiformal. Se agradece no asistir con short, polerones, jeans, poleras, etc.'
     },
-    itinerary: { title: 'Itinerario', note: 'Momentos clave de la noche. Desliza para recorrerlo →', aria: 'Itinerario de la noche', prev: 'Momento anterior', next: 'Momento siguiente', goTo: 'Ir a' },
+    itinerary: { title: 'Itinerario', note: 'Horarios referenciales de la noche. Desliza para recorrerlo →', aria: 'Itinerario de la noche', prev: 'Momento anterior', next: 'Momento siguiente', goTo: 'Ir a' },
     rsvp: {
       title: 'Confirma tu asistencia',
       lead: 'Nos encantaría contar contigo. Por favor confírmanos antes del',
@@ -1173,7 +1176,7 @@ const CONTENT = {
       copied: '¡Copiado! Ya puedes pegarlo en tu app del banco.',
       copyFail: 'No se pudo copiar automáticamente. Mantén presionado sobre los datos para copiarlos.'
     },
-    next: { label: 'Sigue: ', names: { 't-tor': 'Torres', 't-cel': 'La celebración', 't-it': 'Itinerario', 't-faq': 'Preguntas', 't-rsvp': 'Confirma', 't-gift': 'Un regalo', closing: 'Despedida' }, start: 'Desliza, hay más', formMore: 'Más abajo hay algo más para ver ↓' },
+    next: { label: 'Sigue: ', names: { 't-tor': 'Torres', 't-cel': 'La celebración', 't-it': 'Itinerario', 't-faq': 'Preguntas', 't-gift': 'Un regalo', 't-rsvp': 'Confirma', closing: 'Despedida' }, start: 'Desliza, hay más', formMore: 'Más abajo hay algo más para ver ↓' },
     pass: { yes: '¡Nos vemos ahí!', no: 'Los vamos a extrañar', no1: 'Te vamos a extrañar', noText: 'Gracias por avisarnos. Guardamos tu respuesta.', one: '1 persona confirmada', many: '{n} personas confirmadas', cal: 'Guardar en mi calendario', map: 'Cómo llegar', wa: 'Avisar también por WhatsApp', edit: 'Cambiar mi respuesta', more: 'Todavía queda algo por ver', saved: 'Respuesta guardada' },
     dock: { gift: 'Regalo', later: 'Ver después', confirm: 'Confirmar', send: 'Enviar respuesta', done: 'Respuesta enviada', answer: 'Revisar respuesta',
       laterTitle: 'Te esperamos', laterText: 'Tu invitación queda en este mismo enlace. Ábrela de nuevo cuando quieras y confírmanos antes del 1 de marzo de 2027.', close: 'Cerrar el sobre', stay: 'Seguir aquí' },
@@ -1741,7 +1744,7 @@ const CONTENT = {
         '<a class="btn btn-ghost" target="_blank" rel="noopener" href="' + esc(wa.href) + '">' + esc(P.wa) + '</a><button type="button" class="mp-cancel" id="psEdit">' + esc(P.edit) + '</button><button type="button" class="ps-more" id="psMore">' + esc(P.more) + ' ↓</button>';
       form.hidden = true; pass.hidden = false; $('.reply-lead').hidden = true;
       $('#psEdit').addEventListener('click', () => { pass.hidden = true; form.hidden = false; $('.reply-lead').hidden = false; reset(); });
-      $('#psMore').addEventListener('click', () => $('#t-gift').scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' }));
+      $('#psMore').addEventListener('click', () => $('#closing').scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' }));
       try { pass.focus({ preventScroll: true }); } catch (e) {}
       $('.reply').scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' });
       if (si && !REDUCE) {
@@ -1869,7 +1872,7 @@ const CONTENT = {
     const q = () => { if (!tick) tick = requestAnimationFrame(upd); };
     $$('.choice').forEach(c => c.addEventListener('click', q)); addEventListener('scroll', q, { passive: true }); addEventListener('resize', q); document.addEventListener('focusin', q); document.addEventListener('focusout', () => setTimeout(q, 50));
     btn.addEventListener('click', () => { if (!target) return; const top = scrollY < 40 ? $('#greeting').getBoundingClientRect().top - 60 : target.getBoundingClientRect().top - 30; scrollBy({ top: top, behavior: REDUCE ? 'auto' : 'smooth' }); });
-    $('#formMore').addEventListener('click', () => $('#t-gift').scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' }));
+    $('#formMore').addEventListener('click', () => $('#closing').scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' }));
     upd();
     $('#testTag').hidden = !TEST;
   })();
