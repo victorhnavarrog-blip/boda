@@ -199,7 +199,15 @@ html.lock .sway,html.lock .wave,html.lock .bub,html.lock .hb{animation-play-stat
 .arch::before{content:"";position:absolute;inset:-8px;border:.8px solid rgba(190,155,78,.7);border-radius:50% 50% 12px 12px / 40% 40% 12px 12px;pointer-events:none;}
 .arch-in{position:absolute;inset:0;overflow:hidden;border:1px solid var(--gold);border-radius:50% 50% 8px 8px / 40% 40% 8px 8px;
   background:linear-gradient(165deg,#EEDFB6,#DFE5CF 70%);box-shadow:0 16px 34px rgba(79,92,62,.22);}
-.arch-in img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;}
+.arch-in img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;transform-origin:50% 70%;will-change:transform;}
+html.ready #heroPhoto img{animation:kb1 22s ease-in-out infinite alternate;}
+#closePhoto img{animation:kb2 24s ease-in-out infinite alternate;}
+@keyframes kb1{from{transform:scale(1.02) translate(0,0);}to{transform:scale(1.16) translate(-2%,-3%);}}
+@keyframes kb2{from{transform:scale(1.14) translate(2%,-2%);}to{transform:scale(1.02) translate(0,0);}}
+.torres{background-size:auto,cover!important;animation:sky 60s linear infinite alternate;}
+@keyframes sky{from{background-position:0 0,50% 20%;}to{background-position:0 0,50% 60%;}}
+html.lock #heroPhoto img,html.lock .torres{animation-play-state:paused;}
+html.print .arch-in img,html.print .torres{animation:none!important;}
 .arch-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
 .arch-ph svg{width:100%;height:100%;}
 .arch-cap{font-family:var(--font-display);font-style:italic;font-size:16px;color:var(--gold-deep);margin-top:18px;}
@@ -301,7 +309,7 @@ html.lock .sway,html.lock .wave,html.lock .bub,html.lock .hb{animation-play-stat
 .tor-txt{position:relative;z-index:2;}.tor-txt p{font-family:var(--font-display);font-size:20px;line-height:1.5;max-width:30ch;margin:0 auto 16px;}
 .tor-txt .tor-k{font-family:var(--font-body);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-light);margin-bottom:8px;max-width:none;}
 .torres .sec-title{color:#F7E3A0;margin-bottom:22px;}
-.tor-txt .tor-ph{font-family:var(--font-body);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(239,233,214,.7);margin-top:26px;}
+.tor-txt .tor-ph{font-family:var(--font-display);font-style:italic;font-size:15px;color:rgba(239,233,214,.72);margin:-4px auto 14px;}
 .tor-txt .tor-old{font-family:var(--font-script);font-size:44px;line-height:1.2;color:#F7E3A0;margin-top:22px;}
 .peaks{position:relative;z-index:1;display:block;width:calc(100% + 60px);margin:-14px -30px 0;height:230px;max-width:none;}
 .peaks .edge-l{stroke-dasharray:1;stroke-dashoffset:1;}.peaks.in .edge-l{stroke-dashoffset:0;transition:stroke-dashoffset 3s ease-in-out .2s;}
@@ -802,10 +810,10 @@ html.print .hc[data-k="s"] .hb{animation:none;}
     <div class="sky" id="sky" aria-hidden="true"><i class="shoot"></i></div>
     <div class="tor-txt">
       <p class="tor-k rv" data-t="torres.kicker"></p>
+      <p class="tor-ph" data-t="torres.photo"></p>
       <h2 class="sec-title" id="t-tor" data-t="torres.title"></h2>
       <p class="rv" data-t="torres.p1"></p>
       <p class="rv" data-t="torres.p2"></p>
-      <p class="tor-ph" data-t="torres.photo"></p>
     </div>
     <svg class="peaks" id="peaks" viewBox="0 0 390 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <path d="M0 168L34 140 58 152 92 112 118 134 140 120 150 70 158 60 166 74 172 118 182 112 190 44 199 30 208 46 214 108 224 104 232 62 241 52 250 68 258 122 284 104 312 138 346 118 390 152V230H0Z" fill="#26342F"/>
@@ -1127,7 +1135,7 @@ const CONTENT = {
     torres: { kicker: 'Torres del Paine · 24 de marzo de 2025', title: 'Donde dijimos que sí',
       p1: 'Estábamos en uno de los refugios del Parque Nacional Torres del Paine. Al día siguiente teníamos planificado subir al glaciar Grey, pero, por azares de la vida, lo tuvimos que cancelar. Nuestra aventura en la montaña estaba llegando a su fin.',
       p2: 'Después de cenar, salimos a caminar y nos quedamos contemplando las estrellas. Esa noche, bajo un cielo precioso, llegó una pregunta que marcaría el comienzo de una nueva aventura: elegirnos para compartir el resto de nuestras vidas.',
-      photo: 'El cielo de esa noche' },
+      photo: 'De fondo, el cielo de esa noche' },
     celebration: {
       title: 'La celebración',
       whenK: 'Cuándo', whenV: 'Sábado 10 de abril de 2027', whenS: 'Recepción 17:15 · Ceremonia 18:00 hrs',
