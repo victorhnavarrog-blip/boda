@@ -292,7 +292,7 @@ html.lock .sway,html.lock .wave,html.lock .bub,html.lock .hb{animation-play-stat
 .ink.write .ln{animation:ink 1.5s cubic-bezier(.45,.1,.5,.95) calc(.25s + var(--l) * 1.25s) both;}
 @keyframes ink{from{-webkit-mask-position:100% 0;mask-position:100% 0;}to{-webkit-mask-position:0 0;mask-position:0 0;}}
 /* ---------- Torres ---------- */
-.torres{position:relative;margin-top:34px;padding:76px 30px 0;background:linear-gradient(180deg,#0F1B2A 0%,#1C2E40 46%,#39505A 78%,#6E7A6A 100%);color:#EFE9D6;text-align:center;overflow:hidden;}
+.torres{position:relative;margin-top:34px;padding:76px 30px 0;background:linear-gradient(180deg,rgba(10,16,26,.55),rgba(10,16,26,.35) 40%,rgba(20,32,36,.75) 82%,#1B2721 100%),url("../assets/cielo.jpg") 50% 30%/cover #0F1B2A;color:#EFE9D6;text-align:center;overflow:hidden;}
 .sky{position:absolute;inset:0;}.sky b{position:absolute;border-radius:50%;background:#FFF8E2;}
 @keyframes tw{to{opacity:.15;}}
 .shoot{position:absolute;left:72%;top:9%;width:90px;height:1.5px;background:linear-gradient(90deg,#FFF8E2,transparent);transform:rotate(-28deg);opacity:0;}
@@ -301,7 +301,8 @@ html.lock .sway,html.lock .wave,html.lock .bub,html.lock .hb{animation-play-stat
 .tor-txt{position:relative;z-index:2;}.tor-txt p{font-family:var(--font-display);font-size:20px;line-height:1.5;max-width:30ch;margin:0 auto 16px;}
 .tor-txt .tor-k{font-family:var(--font-body);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-light);margin-bottom:8px;max-width:none;}
 .torres .sec-title{color:#F7E3A0;margin-bottom:22px;}
-.tor-txt .tor-yes{font-family:var(--font-script);font-size:44px;line-height:1.2;color:#F7E3A0;margin-top:22px;}
+.tor-txt .tor-ph{font-family:var(--font-body);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(239,233,214,.7);margin-top:26px;}
+.tor-txt .tor-old{font-family:var(--font-script);font-size:44px;line-height:1.2;color:#F7E3A0;margin-top:22px;}
 .peaks{position:relative;z-index:1;display:block;width:calc(100% + 60px);margin:-14px -30px 0;height:230px;max-width:none;}
 .peaks .edge-l{stroke-dasharray:1;stroke-dashoffset:1;}.peaks.in .edge-l{stroke-dashoffset:0;transition:stroke-dashoffset 3s ease-in-out .2s;}
 /* ---------- pase ---------- */
@@ -315,6 +316,8 @@ html.lock .sway,html.lock .wave,html.lock .bub,html.lock .hb{animation-play-stat
 .ps-more{all:unset;box-sizing:border-box;cursor:pointer;padding:10px;font-family:var(--font-display);font-style:italic;font-weight:600;font-size:19px;color:var(--gold-deep);}
 .ps-more:focus-visible{outline:2px solid var(--gold);}
 .reply{scroll-margin-top:44px;}.sec-title{scroll-margin-top:44px;}
+.who{display:grid;gap:8px;}.who .choice{min-height:52px;}
+.who-h{font-size:14px;color:var(--ink-soft);}
 .form-more{display:block;width:100%;text-align:center;font-size:18px;margin-top:6px;}
 .cupos{font-size:17.5px;padding:8px 15px;white-space:nowrap;}
 .rain{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden;}.rain i{position:absolute;top:-30px;width:20px;animation:rain 3s ease-in both;}
@@ -641,8 +644,8 @@ html.print .hc[data-k="s"] .hb{animation:none;}
     <symbol id="i-champagne" viewBox="0 0 24 24"><path d="M7.4 3h5.2l-.4 5.6a2.2 2.2 0 01-4.4 0z"/><path d="M10 10.8v7.6M7.6 21h4.8"/><path d="M16.6 5.2l2.6 1.2-1.9 5a2.1 2.1 0 01-3.9-1.5z"/><path d="M15.6 12.3l-2 6.6M12.2 20.6l3.4 1"/><path d="M19 2.6l.4-.9M20.6 3.6l.9-.5"/></symbol>
     <symbol id="i-dinner" viewBox="0 0 24 24"><path d="M6 3v5a2 2 0 002 2 2 2 0 002-2V3M8 3v18"/><path d="M17.5 3c-1.7 0-2.8 2.1-2.8 5s1.1 4.2 2.8 4.2V21"/></symbol>
     <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5.6l10-2.2V16"/><circle cx="6.8" cy="18" r="2.3"/><circle cx="16.8" cy="16" r="2.3"/><path d="M9 9.2l10-2.2"/></symbol>
-    <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3.5 12h17a8.5 8.5 0 01-17 0z"/><path d="M8.5 20.5h7"/><path d="M9 3.8c-1 1.2 1 2.3 0 3.6M12.5 3c-1 1.2 1 2.3 0 3.6M16 3.8c-1 1.2 1 2.3 0 3.6"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.6 14.6A7.9 7.9 0 119.4 4.4a6.3 6.3 0 0010.2 10.2z"/><path d="M17 3.6v2.6M15.7 4.9h2.6M20.4 8.6v1.8M19.5 9.5h1.8"/></symbol>
+    <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3.5 12h17a8.5 8.5 0 01-17 0z"/><path d="M8.5 20.5h7"/><path d="M9 3.8c-1 1.2 1 2.3 0 3.6M12.5 3c-1 1.2 1 2.3 0 3.6M16 3.8c-1 1.2 1 2.3 0 3.6"/></symbol>
     <symbol id="i-car" viewBox="0 0 24 24"><path d="M4.5 16.5V13l1.9-4.4A1.8 1.8 0 018.1 7.5h7.8a1.8 1.8 0 011.7 1.1l1.9 4.4v3.5z"/><path d="M4.5 13h15M4.5 16.5v2M19.5 16.5v2"/><circle cx="8" cy="14.8" r=".6"/><circle cx="16" cy="14.8" r=".6"/></symbol>
     <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.8" y="8.6" width="16.4" height="4" rx="1"/><path d="M5.3 12.6v8h13.4v-8M12 8.6v12"/><path d="M12 8.6C10.6 5.4 7.4 4.8 7.4 6.8S10 8.6 12 8.6zm0 0c1.4-3.2 4.6-3.8 4.6-1.8S14 8.6 12 8.6z"/></symbol>
     <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.2s-7.6-4.6-7.6-10A4.3 4.3 0 0112 7.6a4.3 4.3 0 017.6 2.6c0 5.4-7.6 10-7.6 10z"/></symbol>
@@ -802,7 +805,7 @@ html.print .hc[data-k="s"] .hb{animation:none;}
       <h2 class="sec-title" id="t-tor" data-t="torres.title"></h2>
       <p class="rv" data-t="torres.p1"></p>
       <p class="rv" data-t="torres.p2"></p>
-      <p class="tor-yes rv" data-t="torres.yes"></p>
+      <p class="tor-ph" data-t="torres.photo"></p>
     </div>
     <svg class="peaks" id="peaks" viewBox="0 0 390 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <path d="M0 168L34 140 58 152 92 112 118 134 140 120 150 70 158 60 166 74 172 118 182 112 190 44 199 30 208 46 214 108 224 104 232 62 241 52 250 68 258 122 284 104 312 138 346 118 390 152V230H0Z" fill="#26342F"/>
@@ -865,14 +868,6 @@ html.print .hc[data-k="s"] .hb{animation:none;}
       <button class="tl-arrow tl-next" id="tlNext" type="button"><svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
     </div>
     <div class="tl-dots" id="tlDots"></div>
-  </section>
-
-  <!-- PREGUNTAS FRECUENTES -->
-  <section class="sec" aria-labelledby="t-faq" style="padding-top:44px">
-    <div class="edge" style="right:-18px;top:6px;width:90px;transform:scaleX(-1) rotate(8deg)" aria-hidden="true"><img alt="" data-branch="edge4"></div>
-    <h2 class="sec-title" id="t-faq" data-t="faq.title"></h2>
-    <div class="sec-orn rv" aria-hidden="true"><i></i><svg class="i"><use href="#i-sprig"/></svg><i></i></div>
-    <div class="faq" id="faqList"></div>
   </section>
 
   <!-- UN REGALO, SI QUIERES -->
@@ -966,6 +961,14 @@ html.print .hc[data-k="s"] .hb{animation:none;}
         <a class="btn btn-ghost" id="printNo" href="#"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg><span data-t="rsvp.no"></span></a>
       </div>
     </div>
+  </section>
+
+  <!-- PREGUNTAS FRECUENTES -->
+  <section class="sec" aria-labelledby="t-faq" style="padding-top:44px">
+    <div class="edge" style="right:-18px;top:6px;width:90px;transform:scaleX(-1) rotate(8deg)" aria-hidden="true"><img alt="" data-branch="edge4"></div>
+    <h2 class="sec-title" id="t-faq" data-t="faq.title"></h2>
+    <div class="sec-orn rv" aria-hidden="true"><i></i><svg class="i"><use href="#i-sprig"/></svg><i></i></div>
+    <div class="faq" id="faqList"></div>
   </section>
 
   <!-- DESPEDIDA -->
@@ -1072,9 +1075,9 @@ const CONTENT = {
   theme: { scriptFont: 'Pinyon Script' },
   // 📸 Fotos: pongan aquí la ruta (p. ej. 'assets/portada.webp'). Vacío = marco de ejemplo.
   assets: {
-    hero: '',
-    heroPosition: '50% 35%',
-    closing: '',
+    hero: '../assets/portada.jpg',
+    heroPosition: '50% 50%',
+    closing: '../assets/despedida.jpg',
     closingPosition: '50% 40%',
     og: 'assets/og.jpg',
     ics: '../assets/boda-yocelyn-victor.ics'
@@ -1122,9 +1125,9 @@ const CONTENT = {
     },
     countdown: { label: 'Cuenta regresiva para nuestro gran día', days: 'Días', since: 'Desde que dijimos que sí en Torres', hours: 'Horas', minutes: 'Min', seconds: 'Seg', today: '¡Hoy es el día!' },
     torres: { kicker: 'Torres del Paine · 24 de marzo de 2025', title: 'Donde dijimos que sí',
-      p1: 'Íbamos haciendo la W y habíamos llegado al refugio, justo antes de subir al Grey. Cenamos, salimos a caminar y nos quedamos mirando las estrellas.',
-      p2: 'Quedaba poco para terminar nuestra aventura en la montaña. Esa noche, bajo un cielo precioso, llegó la pregunta que empezó la siguiente.',
-      yes: 'Y dijimos que sí.' },
+      p1: 'Estábamos en uno de los refugios del Parque Nacional Torres del Paine. Al día siguiente teníamos planificado subir al glaciar Grey, pero, por azares de la vida, lo tuvimos que cancelar. Nuestra aventura en la montaña estaba llegando a su fin.',
+      p2: 'Después de cenar, salimos a caminar y nos quedamos contemplando las estrellas. Esa noche, bajo un cielo precioso, llegó una pregunta que marcaría el comienzo de una nueva aventura: elegirnos para compartir el resto de nuestras vidas.',
+      photo: 'El cielo de esa noche' },
     celebration: {
       title: 'La celebración',
       whenK: 'Cuándo', whenV: 'Sábado 10 de abril de 2027', whenS: 'Recepción 17:15 · Ceremonia 18:00 hrs',
@@ -1143,7 +1146,7 @@ const CONTENT = {
       attendL: '¿Nos acompañas?', yes: 'Sí, estaré ahí', no: 'No podré ir',
       attendG: '¿Nos acompañan?', yesG: 'Sí, asistiremos', noG: 'No podremos ir',
       forL: 'Invitación para',
-      countL: '¿Cuántas personas asistirán?', countOf: 'de {c}',
+      countL: '¿Cuántas personas asistirán?', whoL: '¿Quiénes asistirán?', whoHint: 'Desmarca a quien no pueda ir.', whoNone: 'Marca al menos a una persona, o elige «No podremos ir».', countOf: 'de {c}',
       dietL: 'Restricción alimentaria (opcional)', dietP: 'Ej: vegetariano, celíaco, sin frutos secos...',
       msgL: 'Mensaje (opcional)', msgP: 'Alguna dedicatoria o comentario...',
       sendNote: 'Envíanos tu confirmación por WhatsApp:', send: 'Enviar por WhatsApp',
@@ -1156,6 +1159,7 @@ const CONTENT = {
       yes: 'Confirmo que SÍ asistiré', no: 'Lamentablemente NO podré asistir',
       helloG: '¡Hola Yocelyn y Víctor! Somos {nombre}.',
       yesG: 'Confirmamos que SÍ asistiremos', noG: 'Lamentablemente NO podremos asistir',
+      who: 'Asistirán: {q}.',
       countG: '({x} de {c} personas)', countOpen: '({x} personas)',
       tail: 'a su matrimonio el 10 de abril de 2027.',
       diet: 'Restricción alimentaria: {dieta}.',
@@ -1176,7 +1180,7 @@ const CONTENT = {
       copied: '¡Copiado! Ya puedes pegarlo en tu app del banco.',
       copyFail: 'No se pudo copiar automáticamente. Mantén presionado sobre los datos para copiarlos.'
     },
-    next: { label: 'Sigue: ', names: { 't-tor': 'Torres', 't-cel': 'La celebración', 't-it': 'Itinerario', 't-faq': 'Preguntas', 't-gift': 'Un regalo', 't-rsvp': 'Confirma', closing: 'Despedida' }, start: 'Desliza, hay más', formMore: 'Más abajo hay algo más para ver ↓' },
+    next: { label: 'Sigue: ', names: { 't-tor': 'Torres', 't-cel': 'La celebración', 't-it': 'Itinerario', 't-gift': 'Un regalo', 't-rsvp': 'Confirma', 't-faq': 'Preguntas', closing: 'Despedida' }, start: 'Desliza, hay más', formMore: 'Más abajo hay algo más para ver ↓' },
     pass: { yes: '¡Nos vemos ahí!', no: 'Los vamos a extrañar', no1: 'Te vamos a extrañar', noText: 'Gracias por avisarnos. Guardamos tu respuesta.', one: '1 persona confirmada', many: '{n} personas confirmadas', cal: 'Guardar en mi calendario', map: 'Cómo llegar', wa: 'Avisar también por WhatsApp', edit: 'Cambiar mi respuesta', more: 'Todavía queda algo por ver', saved: 'Respuesta guardada' },
     dock: { gift: 'Regalo', later: 'Ver después', confirm: 'Confirmar', send: 'Enviar respuesta', done: 'Respuesta enviada', answer: 'Revisar respuesta',
       laterTitle: 'Te esperamos', laterText: 'Tu invitación queda en este mismo enlace. Ábrela de nuevo cuando quieras y confírmanos antes del 1 de marzo de 2027.', close: 'Cerrar el sobre', stay: 'Seguir aquí' },
@@ -1247,15 +1251,16 @@ const CONTENT = {
     if (raw) {
       const b = raw.replace(/-/g, '+').replace(/_/g, '/');
       const str = decodeURIComponent(escape(atob(b + '==='.slice((b.length + 3) % 4))));
-      const pp = str.split('|'); tok = { n: pp[0] || '', t: pp[1] || '', c: pp[2] || '', s: pp[3] || '', k: pp[4] || '' };
+      const pp = str.split('|'); tok = { n: pp[0] || '', t: pp[1] || '', c: pp[2] || '', s: pp[3] || '', k: pp[4] || '', p: pp[5] || '' };
     }
   } catch (e) { tok = null; }
   const TEST = /\/prueba\//.test(location.pathname); // versión de prueba: no guarda respuestas
-  if (TEST && !tok) { const k = params.get('como'); tok = k === 'individual' ? { n: 'Invitada de prueba', t: 'individual', c: '1', s: 'Querida', k: '' } : k === 'pareja' ? { n: 'Ana y Diego', t: 'pareja', c: '2', s: '', k: '' } : { n: 'Familia de Prueba', t: 'familia', c: '4', s: '', k: '' }; }
+  if (TEST && !tok) { const k = params.get('como'); tok = k === 'individual' ? { n: 'Invitada de prueba', t: 'individual', c: '1', s: 'Querida', k: '', p: '' } : k === 'pareja' ? { n: 'Ana y Diego', t: 'pareja', c: '2', s: '', k: '', p: 'Ana;Diego' } : { n: 'Familia de Prueba', t: 'familia', c: '4', s: '', k: '', p: 'Ana;Diego;Sofía;Tomás' }; }
   const guest = ((tok && tok.n) || params.get('n') || '').replace(/[<>]/g, '').trim().slice(0, 80);
   const tipo = ((tok && tok.t) || params.get('tipo') || '').toLowerCase();
   const cuposRaw = (tok && tok.c) || params.get('cupos');
   const CUPOS = (() => { const n = parseInt(cuposRaw, 10); if (!isNaN(n) && n > 0) return n; if (tipo === 'pareja') return 2; if (tipo === 'familia') return 0; return 1; })();
+  const NAMES = ((tok && tok.p) || '').split(';').map(x => x.trim().slice(0, 40)).filter(Boolean).slice(0, 12);
   const GROUP = tipo === 'pareja' || tipo === 'familia' || CUPOS > 1;
   (function ink() {
     const el = $('#gateName'), txt = guest || T.gate.defaultName; el.classList.add('ink'); el.setAttribute('aria-label', txt);
@@ -1692,6 +1697,22 @@ const CONTENT = {
     cntVal.textContent = count; cntMinus.disabled = count <= 1; cntPlus.disabled = count >= MAXC;
     $('#cntOf').textContent = CUPOS > 0 ? fmt(T.rsvp.countOf, { c: CUPOS }) : '';
   }
+  /* lista de nombres: cada uno se marca o desmarca */
+  const WHO = GROUP && NAMES.length === CUPOS && CUPOS > 1;
+  const sel = NAMES.map(() => true);
+  const who = () => NAMES.filter((x, i) => sel[i]);
+  if (WHO) {
+    $('#lblCount').textContent = T.rsvp.whoL; $('.stepper').hidden = true;
+    const box = document.createElement('div'); box.className = 'who'; box.setAttribute('role', 'group'); box.setAttribute('aria-labelledby', 'lblCount');
+    NAMES.forEach((x, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'choice'; b.setAttribute('role', 'checkbox'); b.setAttribute('aria-checked', 'true'); b.id = 'who' + i;
+      b.innerHTML = '<span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.4 4.4L19 7.4"/></svg></span><span></span>'; b.lastChild.textContent = x;
+      b.addEventListener('click', () => { sel[i] = !sel[i]; b.setAttribute('aria-checked', String(sel[i])); count = sel.filter(Boolean).length; hint.textContent = count ? '' : T.rsvp.whoNone; refresh(); });
+      box.append(b);
+    });
+    const h = document.createElement('p'); h.className = 'who-h'; h.textContent = T.rsvp.whoHint;
+    $('#fieldCount').append(box, h);
+  }
   cntMinus.addEventListener('click', () => { if (count > 1) { count--; paintCount(); refresh(); } });
   cntPlus.addEventListener('click', () => { if (count < MAXC) { count++; paintCount(); refresh(); } });
   paintCount();
@@ -1707,15 +1728,16 @@ const CONTENT = {
     } else {
       texto = fmt(W.hello, { nombre: nombre }) + ' ' + (choice === 'si' ? W.yes : W.no) + ' ' + W.tail;
     }
+    if (GROUP && WHO && choice === 'si' && nombreOverride == null) texto += ' ' + fmt(W.who, { q: who().join(', ') });
     if (dieta) texto += ' ' + fmt(W.diet, { dieta: dieta });
     if (comentario) texto += ' ' + comentario;
     texto += ' ' + W.end;
     return 'https://wa.me/' + CONTENT.whatsapp + '?text=' + encodeURIComponent(texto);
   }
   function refresh() { if (asiste) wa.href = buildMsg(asiste); }
-  $$('.choice').forEach(c => c.addEventListener('click', () => {
+  $$('.choices .choice').forEach(c => c.addEventListener('click', () => {
     asiste = c.dataset.v;
-    $$('.choice').forEach(x => x.setAttribute('aria-checked', String(x === c)));
+    $$('.choices .choice').forEach(x => x.setAttribute('aria-checked', String(x === c)));
     $('#fieldCount').hidden = !(GROUP && asiste === 'si' && MAXC > 1);
     const send = $('#rsvpSend'); const first = !send.classList.contains('show');
     send.classList.add('show'); hint.textContent = '';
@@ -1739,12 +1761,12 @@ const CONTENT = {
     function showPass() {
       const P = T.pass, si = asiste === 'si', n = GROUP ? count : 1;
       pass.innerHTML = '<p class="ps-k">' + esc(P.saved) + '</p><h3 class="ps-t">' + esc(si ? P.yes : (GROUP ? P.no : P.no1)) + '</h3><p class="ps-n">' + esc(guest || T.gate.defaultName) + '</p>' +
-        (si ? '<p class="ps-c">' + esc(n === 1 ? P.one : fmt(P.many, { n: n })) + '</p><div class="ps-cut"></div><p class="ps-d">' + esc(T.hero.date) + '<br><b>17:15 hrs</b></p><p class="ps-p">' + esc(CONTENT.venue.name) + '<br>' + esc(CONTENT.venue.address) + '</p>' +
+        (si ? '<p class="ps-c">' + esc(WHO ? who().join(' · ') : (n === 1 ? P.one : fmt(P.many, { n: n }))) + '</p><div class="ps-cut"></div><p class="ps-d">' + esc(T.hero.date) + '<br><b>17:15 hrs</b></p><p class="ps-p">' + esc(CONTENT.venue.name) + '<br>' + esc(CONTENT.venue.address) + '</p>' +
           '<a class="btn btn-primary" target="_blank" rel="noopener" href="' + esc($('#btnGcal').href) + '">' + esc(P.cal) + '</a><a class="btn btn-ghost" target="_blank" rel="noopener" href="' + esc($('#btnGmaps').href) + '">' + esc(P.map) + '</a>' : '<p class="ps-p">' + esc(P.noText) + '</p>') +
         '<a class="btn btn-ghost" target="_blank" rel="noopener" href="' + esc(wa.href) + '">' + esc(P.wa) + '</a><button type="button" class="mp-cancel" id="psEdit">' + esc(P.edit) + '</button><button type="button" class="ps-more" id="psMore">' + esc(P.more) + ' ↓</button>';
       form.hidden = true; pass.hidden = false; $('.reply-lead').hidden = true;
       $('#psEdit').addEventListener('click', () => { pass.hidden = true; form.hidden = false; $('.reply-lead').hidden = false; reset(); });
-      $('#psMore').addEventListener('click', () => $('#closing').scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' }));
+      $('#psMore').addEventListener('click', () => $('#t-faq').scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' }));
       try { pass.focus({ preventScroll: true }); } catch (e) {}
       $('.reply').scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' });
       if (si && !REDUCE) {
@@ -1754,7 +1776,7 @@ const CONTENT = {
       }
     }
     const reset = () => { if (!saved) return; saved = false; saveBtn.hidden = false; wa.hidden = true; note.hidden = true; hint.textContent = ''; };
-    $$('.choice, .step').forEach(b => b.addEventListener('click', reset));
+    $$('.choices .choice, .step, .who .choice').forEach(b => b.addEventListener('click', reset));
     ['rsvpDieta', 'rsvpComentario'].forEach(id => $('#' + id).addEventListener('input', reset));
     const done = (ok, sent) => {
       saveBtn.disabled = false; saveBtn.textContent = T.rsvp.save;
@@ -1764,9 +1786,10 @@ const CONTENT = {
       waTxt.textContent = ok ? T.rsvp.waAlso : T.rsvp.send;
       if (ok) showPass();
     };
-    const snapshot = () => JSON.stringify({ k: CODE, c: CODE, asiste: asiste, cuantos: asiste === 'si' ? (GROUP ? count : 1) : 0, dieta: $('#rsvpDieta').value.trim(), mensaje: $('#rsvpComentario').value.trim() });
+    const snapshot = () => JSON.stringify({ k: CODE, c: CODE, asiste: asiste, cuantos: asiste === 'si' ? (GROUP ? count : 1) : 0, quienes: asiste === 'si' && WHO ? who().join(', ') : '', dieta: $('#rsvpDieta').value.trim(), mensaje: $('#rsvpComentario').value.trim() });
     saveBtn.addEventListener('click', () => {
       if (!asiste) { hint.textContent = T.rsvp.needChoice; return; }
+      if (asiste === 'si' && WHO && !count) { hint.textContent = T.rsvp.whoNone; return; }
       const body = snapshot();
       saveBtn.disabled = true; saveBtn.textContent = T.rsvp.saving; hint.textContent = '';
       const ac = new AbortController(), to = setTimeout(() => ac.abort(), 30000);
@@ -1850,7 +1873,7 @@ const CONTENT = {
   /* ---------- cielo de Torres ---------- */
   (function () {
     const r = rng(17), k = $('#sky');
-    for (let i = 0; i < 60; i++) { const s = document.createElement('b'), z = r() < .12 ? 3 : r() < .4 ? 2 : 1; s.style.cssText = 'left:' + (r() * 100).toFixed(1) + '%;top:' + (r() * 82).toFixed(1) + '%;width:' + z + 'px;height:' + z + 'px;opacity:' + (.3 + r() * .6).toFixed(2) + (i % 5 ? '' : ';animation:tw ' + (2.5 + r() * 3).toFixed(1) + 's ease-in-out infinite alternate'); k.append(s); }
+    for (let i = 0; i < 14; i++) { const s = document.createElement('b'), z = r() < .12 ? 3 : r() < .4 ? 2 : 1; s.style.cssText = 'left:' + (r() * 100).toFixed(1) + '%;top:' + (r() * 82).toFixed(1) + '%;width:' + z + 'px;height:' + z + 'px;opacity:' + (.3 + r() * .6).toFixed(2) + (i % 5 ? '' : ';animation:tw ' + (2.5 + r() * 3).toFixed(1) + 's ease-in-out infinite alternate'); k.append(s); }
     const P = $('#peaks');
     if (PRINT || !('IntersectionObserver' in window)) P.classList.add('in');
     else new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { P.classList.add('in'); k.classList.add('in'); o.disconnect(); } }, { threshold: .25 }).observe(P);
@@ -1870,9 +1893,9 @@ const CONTENT = {
       btn.firstElementChild.textContent = y < 40 ? N.start : nx ? N.label + nx[1] : '';
     }
     const q = () => { if (!tick) tick = requestAnimationFrame(upd); };
-    $$('.choice').forEach(c => c.addEventListener('click', q)); addEventListener('scroll', q, { passive: true }); addEventListener('resize', q); document.addEventListener('focusin', q); document.addEventListener('focusout', () => setTimeout(q, 50));
+    $$('.choices .choice').forEach(c => c.addEventListener('click', q)); addEventListener('scroll', q, { passive: true }); addEventListener('resize', q); document.addEventListener('focusin', q); document.addEventListener('focusout', () => setTimeout(q, 50));
     btn.addEventListener('click', () => { if (!target) return; const top = scrollY < 40 ? $('#greeting').getBoundingClientRect().top - 60 : target.getBoundingClientRect().top - 30; scrollBy({ top: top, behavior: REDUCE ? 'auto' : 'smooth' }); });
-    $('#formMore').addEventListener('click', () => $('#closing').scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' }));
+    $('#formMore').addEventListener('click', () => $('#t-faq').scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' }));
     upd();
     $('#testTag').hidden = !TEST;
   })();
@@ -1902,7 +1925,7 @@ const CONTENT = {
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !M.hidden) stay(); });
     $('#laterClose').addEventListener('click', () => { try { history.scrollRestoration = 'manual'; } catch (e) {} window.scrollTo(0, 0); location.reload(); });
     const mo = new MutationObserver(paint); [hint, save].forEach(x => x && mo.observe(x, { childList: true, characterData: true, subtree: true, attributes: true }));
-    $$('.choice').forEach(c => c.addEventListener('click', paint));
+    $$('.choices .choice').forEach(c => c.addEventListener('click', paint));
     paint();
   })();
 
