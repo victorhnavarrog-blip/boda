@@ -79,7 +79,7 @@ a{color:inherit;}
 }
 
 /* ---------- columna principal ---------- */
-.page{position:relative;z-index:1;max-width:560px;margin:0 auto;background:var(--grain) var(--bg);overflow:hidden;min-height:100dvh;}
+.page{position:relative;z-index:1;max-width:560px;margin:0 auto;background:var(--grain) var(--bg);overflow:hidden;overflow:clip;min-height:100dvh;}
 @media (min-width:760px){
   .page{margin:44px auto;border-radius:30px;box-shadow:0 30px 80px rgba(52,64,44,.18),0 0 0 1px rgba(190,155,78,.28);min-height:0;}
 }
@@ -314,6 +314,22 @@ html.print .arch-in img,html.print .torres{animation:none!important;}
 .ink .ln .amp-c{-webkit-text-fill-color:var(--gold);}
 .ink.write .ln{animation:ink 1.5s cubic-bezier(.45,.1,.5,.95) calc(.25s + var(--l) * 1.25s) both;}
 @keyframes ink{from{-webkit-mask-position:100% 0;mask-position:100% 0;}to{-webkit-mask-position:0 0;mask-position:0 0;}}
+
+/* ---------- nuestro viaje: fotos que avanzan al deslizar ---------- */
+.vj{position:relative;height:430svh;background:#131C17;}
+.vj-stage{position:sticky;top:0;height:100svh;overflow:hidden;}
+.vj-l{position:absolute;inset:0;opacity:0;will-change:opacity,transform;}
+.vj-l img{width:100%;height:100%;object-fit:cover;display:block;}
+.vj-l[data-k="a"],.vj-l[data-k="b"]{transform-origin:50% 80%;}
+.vj-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(19,28,23,.62),rgba(19,28,23,.25) 22%,rgba(19,28,23,0) 36%,rgba(19,28,23,0) 70%,rgba(19,28,23,.6));}
+.vj-k{position:absolute;top:calc(env(safe-area-inset-top) + 58px);left:0;right:0;text-align:center;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#E8D9AE;margin:0;}
+.vj-t{position:absolute;top:calc(env(safe-area-inset-top) + 76px);left:0;right:0;text-align:center;font-family:var(--font-script);font-weight:400;font-size:40px;line-height:1.1;color:#F7E3A0;margin:0;text-shadow:0 2px 14px rgba(0,0,0,.35);}
+.vj-c{position:absolute;left:24px;right:24px;top:calc(env(safe-area-inset-top) + 130px);text-align:center;font-family:var(--font-display);font-style:italic;font-weight:500;font-size:21px;line-height:1.35;color:#FFF8EA;margin:0;opacity:0;text-shadow:0 2px 12px rgba(0,0,0,.45);transition:opacity .45s;}
+.vj-c.on{opacity:1;}
+.vj-dots{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 200px);display:flex;justify-content:center;gap:7px;}
+.vj-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,248,234,.35);transition:background .3s,transform .3s;}
+.vj-dots i.on{background:#F7E3A0;transform:scale(1.3);}
+html.print .vj{height:auto;}html.print .vj-stage{position:static;height:auto;}html.print .vj-l{position:relative;opacity:1!important;transform:none!important;height:70vh;margin-bottom:10px;}html.print .vj-l[data-k="a"],html.print .vj-c,html.print .vj-dots,html.print .vj-shade{display:none;}
 /* ---------- Torres ---------- */
 .torres{position:relative;margin-top:34px;padding:76px 30px 0;background:linear-gradient(180deg,rgba(10,16,26,.55),rgba(10,16,26,.35) 40%,rgba(20,32,36,.75) 82%,#1B2721 100%),url("../assets/cielo.jpg") 50% 30%/cover #0F1B2A;color:#EFE9D6;text-align:center;overflow:hidden;}
 .sky{position:absolute;inset:0;}.sky b{position:absolute;border-radius:50%;background:#FFF8E2;}
@@ -840,6 +856,22 @@ html.print .hc[data-k="s"] .hb{animation:none;}
     </svg>
   </section>
 
+  <!-- NUESTRO VIAJE: fotos de Torres que avanzan al deslizar (sin IA) -->
+  <section class="vj" id="vj" aria-labelledby="vj-t">
+    <div class="vj-stage">
+      <div class="vj-l" data-k="1"><img src="../assets/viaje-1.jpg" alt="Yocelyn y Víctor con los brazos abiertos frente a las Torres" decoding="async"></div>
+      <div class="vj-l" data-k="a"><img src="../assets/viaje-a.jpg" alt="" decoding="async"></div>
+      <div class="vj-l" data-k="b"><img src="../assets/viaje-b.jpg" alt="Sentados en una roca de la laguna, abren los brazos" decoding="async"></div>
+      <div class="vj-l" data-k="3"><img src="../assets/viaje-3.jpg" alt="Selfie de los dos frente a las Torres" loading="lazy" decoding="async"></div>
+      <div class="vj-l" data-k="4"><img src="../assets/viaje-4.jpg" alt="Un beso frente a las Torres" loading="lazy" decoding="async"></div>
+      <div class="vj-shade"></div>
+      <p class="vj-k" data-t="viaje.kicker"></p>
+      <h2 class="vj-t" id="vj-t" data-t="viaje.title"></h2>
+      <p class="vj-c" id="vjCap"></p>
+      <div class="vj-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
   <!-- LA CELEBRACIÓN -->
   <section class="sec" aria-labelledby="t-cel" style="padding-top:44px">
     <div class="edge" style="left:-18px;top:2px;width:96px;transform:rotate(6deg)" aria-hidden="true"><img alt="" data-branch="edge1"></div>
@@ -1050,7 +1082,7 @@ html.print .hc[data-k="s"] .hb{animation:none;}
     <p class="mp-safe"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><span data-t="gift.mpSafe"></span></p>
   </div>
 </div>
-<div class="testtag" id="testTag">Versión de prueba v6 · no guarda respuestas</div>
+<div class="testtag" id="testTag">Versión de prueba v7 · no guarda respuestas</div>
 <nav class="dock" id="dock" aria-label="Accesos rápidos">
   <button class="btn btn-ghost" type="button" id="dkGift"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg><span data-t="dock.gift"></span></button>
   <button class="btn btn-ghost" type="button" id="dkLater"><span data-t="dock.later"></span></button>
@@ -1148,6 +1180,7 @@ const CONTENT = {
       familia: 'Hemos reservado cupos especiales para tu familia'
     },
     countdown: { label: 'Cuenta regresiva para nuestro gran día', days: 'Días', since: 'Desde que dijimos que sí en Torres', hours: 'Horas', minutes: 'Min', seconds: 'Seg', today: '¡Hoy es el día!' },
+    viaje: { kicker: 'Base de las Torres · marzo 2025', title: 'Nuestro viaje', caps: ['El lugar donde todo empezó', 'Nos sentamos a mirarlas…', '…y abrimos los brazos a lo que venía', 'Felices, como siempre que estamos juntos', 'Y ahora, el siguiente paso: casarnos'] },
     torres: { kicker: 'Torres del Paine · 24 de marzo de 2025', title: 'Donde dijimos que sí',
       p1: 'Estábamos en uno de los refugios del Parque Nacional Torres del Paine. Al día siguiente teníamos planificado subir al glaciar Grey, pero, por azares de la vida, lo tuvimos que cancelar. Nuestra aventura en la montaña estaba llegando a su fin.',
       p2: 'Después de cenar, salimos a caminar y nos quedamos contemplando las estrellas. Esa noche, bajo un cielo precioso, llegó una pregunta que marcaría el comienzo de una nueva aventura: elegirnos para compartir el resto de nuestras vidas.',
@@ -1204,7 +1237,7 @@ const CONTENT = {
       copied: '¡Copiado! Ya puedes pegarlo en tu app del banco.',
       copyFail: 'No se pudo copiar automáticamente. Mantén presionado sobre los datos para copiarlos.'
     },
-    next: { label: 'Sigue: ', names: { 't-tor': 'Torres', 't-cel': 'La celebración', 't-it': 'Itinerario', 't-gift': 'Un regalo', 't-rsvp': 'Confirma', 't-faq': 'Preguntas', closing: 'Despedida' }, start: 'Desliza, hay más', formMore: 'Más abajo hay algo más para ver ↓' },
+    next: { label: 'Sigue: ', names: { 't-tor': 'Torres', 'vj-t': 'Nuestro viaje', 't-cel': 'La celebración', 't-it': 'Itinerario', 't-gift': 'Un regalo', 't-rsvp': 'Confirma', 't-faq': 'Preguntas', closing: 'Despedida' }, start: 'Desliza, hay más', formMore: 'Más abajo hay algo más para ver ↓' },
     pass: { yes: '¡Nos vemos ahí!', no: 'Los vamos a extrañar', no1: 'Te vamos a extrañar', noText: 'Gracias por avisarnos. Guardamos tu respuesta.', one: '1 persona confirmada', many: '{n} personas confirmadas', cal: 'Guardar en mi calendario', map: 'Cómo llegar', wa: 'Avisar también por WhatsApp', edit: 'Cambiar mi respuesta', more: 'Todavía queda algo por ver', saved: 'Respuesta guardada' },
     dock: { gift: 'Regalo', later: 'Ver después', confirm: 'Confirmar', send: 'Enviar respuesta', done: 'Respuesta enviada', answer: 'Revisar respuesta',
       laterTitle: 'Te esperamos', laterText: 'Tu invitación queda en este mismo enlace. Ábrela de nuevo cuando quieras y confírmanos antes del 1 de marzo de 2027.', close: 'Cerrar el sobre', stay: 'Seguir aquí' },
@@ -1918,6 +1951,38 @@ const CONTENT = {
     const P = $('#peaks');
     if (PRINT || !('IntersectionObserver' in window)) P.classList.add('in');
     else new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { P.classList.add('in'); k.classList.add('in'); o.disconnect(); } }, { threshold: .25 }).observe(P);
+  })();
+
+  /* ---------- nuestro viaje: la escena avanza con el scroll ---------- */
+  (function viaje() {
+    const w = $('#vj'); if (!w || PRINT) return;
+    const L = {}; $$('.vj-l', w).forEach(l => { L[l.dataset.k] = l; });
+    const cap = $('#vjCap'), dots = $$('.vj-dots i', w), C = T.viaje.caps;
+    const cl = v => Math.max(0, Math.min(1, v)), seg = (p, a, b) => cl((p - a) / (b - a));
+    const ease = t => t * t * (3 - 2 * t);
+    let last = -1, tick = 0, capT = 0;
+    function set(l, o, sc, ty) { l.style.opacity = o.toFixed(3); l.style.transform = REDUCE ? 'none' : 'translate3d(0,' + (ty || 0).toFixed(1) + 'px,0) scale(' + sc.toFixed(4) + ')'; }
+    function up() {
+      tick = 0;
+      const r = w.getBoundingClientRect(), H = w.offsetHeight - innerHeight;
+      if (r.bottom < -50 || r.top > innerHeight + 50) return;
+      const p = cl(-r.top / H);
+      set(L['1'], 1 - ease(seg(p, .2, .28)), 1.14 - .14 * seg(p, 0, .26));
+      const zab = 1 + .32 * ease(seg(p, .22, .62)), inAB = ease(seg(p, .2, .28)), outAB = 1 - ease(seg(p, .6, .67));
+      set(L.a, inAB * outAB, zab, 0);
+      set(L.b, ease(seg(p, .34, .5)) * outAB, zab, 0);
+      set(L['3'], ease(seg(p, .6, .67)) * (1 - ease(seg(p, .8, .87))), 1.06 - .06 * seg(p, .6, .87), 40 * (1 - ease(seg(p, .6, .7))));
+      set(L['4'], ease(seg(p, .8, .87)), 1.12 - .12 * seg(p, .8, 1));
+      const k = p < .24 ? 0 : p < .38 ? 1 : p < .62 ? 2 : p < .83 ? 3 : 4;
+      if (k !== last) {
+        const first = last < 0; last = k; cap.classList.toggle('on', false); clearTimeout(capT);
+        capT = setTimeout(() => { cap.textContent = C[k]; cap.classList.toggle('on', true); }, first ? 0 : 180);
+        const d = k === 0 ? 0 : k <= 2 ? 1 : k - 1;
+        dots.forEach((x, i) => x.classList.toggle('on', i === d));
+      }
+    }
+    addEventListener('scroll', () => { if (!tick) { tick = 1; requestAnimationFrame(up); } }, { passive: true });
+    addEventListener('resize', up); up();
   })();
   /* ---------- guía: qué viene y cuánto falta ---------- */
   if (!PRINT) (function () {
