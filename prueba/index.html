@@ -162,6 +162,13 @@ a{color:inherit;}
 .env-band.write .ln{animation:ink 1.4s cubic-bezier(.45,.1,.5,.95) calc(.35s + var(--l) * 1.15s) both;}
 .env-gyp{position:absolute;left:50%;top:55%;width:96%;transform:translate(-50%,-86%);z-index:5;overflow:visible;pointer-events:none;transition:opacity .35s;}
 .gate.opening .env-band,.gate.opening .env-gyp{opacity:0;}
+.env-band,.env-gyp{display:none!important;}
+.gate-name.wr{font-family:var(--font-script);font-style:normal;font-weight:400;font-size:38px;line-height:1.2;color:var(--olive-deeper);margin-top:14px;overflow-wrap:normal;}
+.gate-name.wr .ln{display:block;width:max-content;max-width:none;margin:0 auto;padding:0 .2em;-webkit-mask:linear-gradient(90deg,#000 0 48%,transparent 54%) 100% 0/210% 100% no-repeat;mask:linear-gradient(90deg,#000 0 48%,transparent 54%) 100% 0/210% 100% no-repeat;}
+.gate-name.wr .ln span{display:inline;font:inherit;color:inherit;}
+.gate-name.wr .ln .amp-c{color:var(--gold);}
+.gate-name.wr.write .ln{animation:ink 1.4s cubic-bezier(.45,.1,.5,.95) calc(.35s + var(--l) * 1.15s) both;}
+.gate-cupos{margin-top:4px;}
 .seal{z-index:6;}
 html.lock .sway,html.lock .wave,html.lock .bub,html.lock .hb{animation-play-state:paused!important;}
 /* sello de cera */
@@ -296,7 +303,7 @@ html.print .arch-in img,html.print .torres{animation:none!important;}
 .cd-since{min-height:1.5em;margin-top:18px;text-align:center;font-family:var(--font-display);font-style:italic;font-weight:500;font-size:20px;line-height:1.3;color:var(--gold-deep);opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s var(--ease-out);}
 .cd-since.on{opacity:1;transform:none;}
 /* ---------- carta ---------- */
-.greeting{max-width:30ch;text-align:left;font-family:var(--font-display);font-weight:500;font-size:20.5px;line-height:1.5;}
+.greeting{max-width:30ch;text-align:justify;hyphens:auto;-webkit-hyphens:auto;font-family:var(--font-display);font-weight:500;font-size:20.5px;line-height:1.5;}
 .greeting .g-hi,.greeting .g-p,.greeting .g-sign{display:block;}
 .greeting .g-hi{font-size:1.1em;margin-bottom:.9em;} .greeting .g-p{margin-bottom:.85em;}
 .greeting .g-sign{font-family:var(--font-script);font-size:1.75em;line-height:1.2;color:var(--gold-deep);text-align:right;margin-top:.35em;}
@@ -726,7 +733,7 @@ html.print .hc[data-k="s"] .hb{animation:none;}
   <div class="gate-inner">
     <div class="gate-txt">
       <p class="gate-mono" data-script="couple.monogram"></p>
-      <p class="gate-name sr" id="gateName"></p>
+      <p class="gate-name wr" id="gateName"></p>
       <p class="gate-cupos" id="gateCupos" hidden></p>
     </div>
     <div class="env" id="env" aria-hidden="true">
@@ -957,7 +964,7 @@ html.print .hc[data-k="s"] .hb{animation:none;}
             <span class="cnt-of" id="cntOf"></span>
           </div>
         </div>
-        <div class="field">
+        <div class="field" id="fieldDiet">
           <label class="lbl" for="rsvpDieta" data-t="rsvp.dietL"></label>
           <input class="inp" id="rsvpDieta" type="text" maxlength="140">
         </div>
@@ -1044,7 +1051,7 @@ html.print .hc[data-k="s"] .hb{animation:none;}
     <p class="mp-safe"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><span data-t="gift.mpSafe"></span></p>
   </div>
 </div>
-<div class="testtag" id="testTag">Versión de prueba v5 · no guarda respuestas</div>
+<div class="testtag" id="testTag">Versión de prueba v6 · no guarda respuestas</div>
 <nav class="dock" id="dock" aria-label="Accesos rápidos">
   <button class="btn btn-ghost" type="button" id="dkGift"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg><span data-t="dock.gift"></span></button>
   <button class="btn btn-ghost" type="button" id="dkLater"><span data-t="dock.later"></span></button>
@@ -1072,7 +1079,7 @@ html.print .hc[data-k="s"] .hb{animation:none;}
 const CONTENT = {
   couple: { a: 'Yocelyn', b: 'Víctor', monogram: 'Y & V' },
   // Recepción y término, en hora de Chile (America/Santiago)
-  eventDate: { start: { y: 2027, m: 4, d: 10, h: 17, mi: 15 }, end: { y: 2027, m: 4, d: 11, h: 1, mi: 30 } },
+  eventDate: { start: { y: 2027, m: 4, d: 10, h: 17, mi: 30 }, end: { y: 2027, m: 4, d: 11, h: 1, mi: 30 } },
   timezone: 'America/Santiago',
   venue: {
     name: 'Centro de Eventos Piano Piano',
@@ -1101,7 +1108,7 @@ const CONTENT = {
     ics: '../assets/boda-yocelyn-victor.ics'
   },
   timeline: [ // horarios referenciales de Piano Piano (dic 2026); vacío = se muestra el momento sin horario
-    { time: '17:15', title: 'Recepción', desc: 'Llegada de invitados — te esperamos hasta las 17:30', icon: 'pin' },
+    { time: '17:30', title: 'Recepción', desc: 'Llegada de invitados — te esperamos hasta las 17:50 para comenzar la ceremonia tranquilos', icon: 'pin' },
     { time: '18:00', title: 'Ceremonia', desc: 'Civil y simbólica · Ubícate en tu fila asignada', icon: 'rings' },
     { time: '18:30', title: 'Cóctel', desc: 'Bocados, bebestibles y fotos con los novios', icon: 'champagne' },
     { time: '19:30', title: 'Cena', desc: 'Brindis y cena de tres tiempos', icon: 'dinner' },
@@ -1148,12 +1155,12 @@ const CONTENT = {
       photo: 'De fondo, el cielo de esa noche' },
     celebration: {
       title: 'La celebración',
-      whenK: 'Cuándo', whenV: 'Sábado 10 de abril de 2027', whenS: 'Recepción 17:15 · Ceremonia 18:00 hrs',
+      whenK: 'Cuándo', whenV: 'Sábado 10 de abril de 2027', whenS: 'Recepción 17:30 · Ceremonia 18:00 hrs',
       gcal: 'Agregar a Google Calendar', ics: 'Apple Calendar / Outlook',
       whereK: 'Dónde', whereV: 'Centro de Eventos Piano Piano', whereS: 'Lonquén Sur 20900, Talagante',
       gmaps: 'Google Maps', waze: 'Waze', amaps: 'Apple Maps',
       dressK: 'Dress Code', dressV: 'Formal · Semiformal', dressS: 'Toca para ver el detalle',
-      dressDetail: 'Adultos y niños deben asistir con vestimenta formal o semiformal. Se agradece no asistir con short, polerones, jeans, poleras, etc.'
+      dressDetail: 'Adultos y niños deben asistir con vestimenta formal o semiformal.'
     },
     itinerary: { title: 'Itinerario', note: 'Horarios referenciales de la noche. Desliza para recorrerlo →', aria: 'Itinerario de la noche', prev: 'Momento anterior', next: 'Momento siguiente', goTo: 'Ir a' },
     rsvp: {
@@ -1281,13 +1288,12 @@ const CONTENT = {
   const NAMES = ((tok && tok.p) || '').split(';').map(x => x.trim().slice(0, 40)).filter(Boolean).slice(0, 12);
   const GROUP = tipo === 'pareja' || tipo === 'familia' || CUPOS > 1;
   (function ink() {
-    const txt = guest || T.gate.defaultName, el = $('#bandName'), band = $('.env-band');
-    $('#gateName').textContent = txt;
+    const txt = guest || T.gate.defaultName, el = $('#gateName'), band = $('.gate-inner');
     const w = txt.split(' '); let L = [txt];
     if (txt.length > 16 && w.length > 1) { let bi = 1, bd = 1e9; for (let i = 1; i < w.length; i++) { const d = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (d < bd) { bd = d; bi = i; } } L = [w.slice(0, bi).join(' '), w.slice(bi).join(' ')]; }
     el.innerHTML = L.map((x, i) => '<span class="ln" style="--l:' + i + '">' + scriptSafe(x) + '</span>').join('');
-    const fit = () => { let s = 26; el.style.fontSize = s + 'px'; const max = band.clientWidth * .86; while (s > 13 && $$('.ln', el).some(n => n.offsetWidth > max)) { s -= 1; el.style.fontSize = s + 'px'; } };
-    let done = false; const once = () => { if (!done) { done = true; fit(); band.classList.add('write'); } };
+    const fit = () => { let s = 38; el.style.fontSize = s + 'px'; const max = band.clientWidth * .92; while (s > 20 && $$('.ln', el).some(n => n.offsetWidth > max)) { s -= 1; el.style.fontSize = s + 'px'; } };
+    let done = false; const once = () => { if (!done) { done = true; fit(); el.classList.add('write'); } };
     if (document.fonts && document.fonts.load) document.fonts.load('30px "Pinyon Script"').then(once, once);
     setTimeout(once, 1800); window.addEventListener('resize', fit);
   })();
@@ -1309,9 +1315,9 @@ const CONTENT = {
     g.innerHTML = s;
   })();
   const greet = $('#greeting');
-  // carta: un párrafo por oración, con aire entre ellos
+  // carta: un solo párrafo justificado
   function letter(txt, verb) {
-    fmt(txt, { invitar: verb }).split(/(?<=\.)\s+/).forEach(x => { const p = document.createElement('span'); p.className = 'g-p'; p.textContent = x.charAt(0).toUpperCase() + x.slice(1); greet.append(p); });
+    [fmt(txt, { invitar: verb })].forEach(x => { const p = document.createElement('span'); p.className = 'g-p'; p.textContent = x.charAt(0).toUpperCase() + x.slice(1); greet.append(p); });
     const f = document.createElement('span'); f.className = 'g-sign'; f.innerHTML = scriptSafe(CONTENT.couple.a) + ' <span class="amp-c">&amp;</span> ' + scriptSafe(CONTENT.couple.b); greet.append(f);
   }
   if (guest) {
@@ -1474,11 +1480,11 @@ const CONTENT = {
       '<path d="' + d + '" fill="url(#sealG)"/>' +
       '<path d="' + d + '" fill="none" stroke="#7A5A18" stroke-opacity=".35" stroke-width="1"/>' +
       '<circle cx="50" cy="50" r="31" fill="url(#sealIn)"/>' +
-      '<circle cx="49.3" cy="49.3" r="31.7" fill="none" stroke="#FFFFFF" stroke-opacity=".9" stroke-width="1.2"/>' +
+      '<circle cx="49.3" cy="49.3" r="31.7" fill="none" stroke="#D6B25E" stroke-opacity=".95" stroke-width="1.3"/>' +
       '<circle cx="50.7" cy="50.7" r="31" fill="none" stroke="#A39A85" stroke-opacity=".55" stroke-width="1.2"/>' +
-      '<circle cx="50" cy="50" r="27.5" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width=".6"/>' +
-      '<g transform="translate(50.7 52.7)" fill="none" stroke="#9C937D" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round">' + sprig + '</g>' +
-      '<g transform="translate(49.5 51.5)" fill="none" stroke="#FFFFFF" stroke-opacity=".95" stroke-width="1.1" stroke-linecap="round">' + sprig + '</g>' +
+      '<circle cx="50" cy="50" r="27.5" fill="none" stroke="#C9A046" stroke-opacity=".7" stroke-width=".6"/>' +
+      '<g transform="translate(50.7 52.7)" fill="none" stroke="#7A5A18" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round">' + sprig + '</g>' +
+      '<g transform="translate(49.5 51.5)" fill="none" stroke="#C9A046" stroke-opacity="1" stroke-width="1.2" stroke-linecap="round">' + sprig + '</g>' +
       '<ellipse cx="35" cy="29" rx="13" ry="6.5" fill="#FFFFFF" opacity=".38" transform="rotate(-32 35 29)" filter="url(#soft)"/>' +
       '</svg>';
     $$('.seal-half').forEach(h => { h.innerHTML = s; });
@@ -1754,7 +1760,7 @@ const CONTENT = {
   function buildMsg(choice, nombreOverride) {
     const W = T.whatsappMsg;
     const nombre = nombreOverride != null ? nombreOverride : (guest || $('#rsvpNombre').value.trim() || W.defaultName);
-    const dieta = nombreOverride != null ? '' : $('#rsvpDieta').value.trim();
+    const dieta = (nombreOverride != null || choice === 'no') ? '' : $('#rsvpDieta').value.trim();
     const comentario = nombreOverride != null ? '' : $('#rsvpComentario').value.trim();
     let texto;
     if (GROUP) {
@@ -1774,6 +1780,7 @@ const CONTENT = {
     asiste = c.dataset.v;
     $$('.choices .choice').forEach(x => x.setAttribute('aria-checked', String(x === c)));
     $('#fieldCount').hidden = !(GROUP && asiste === 'si' && MAXC > 1);
+    $('#fieldDiet').hidden = asiste === 'no';
     const send = $('#rsvpSend'); const first = !send.classList.contains('show');
     send.classList.add('show'); hint.textContent = '';
     refresh();
@@ -1796,7 +1803,7 @@ const CONTENT = {
     function showPass() {
       const P = T.pass, si = asiste === 'si', n = GROUP ? count : 1;
       pass.innerHTML = '<p class="ps-k">' + esc(P.saved) + '</p><h3 class="ps-t">' + esc(si ? P.yes : (GROUP ? P.no : P.no1)) + '</h3><p class="ps-n">' + esc(guest || T.gate.defaultName) + '</p>' +
-        (si ? '<p class="ps-c">' + esc(WHO ? who().join(' · ') : (n === 1 ? P.one : fmt(P.many, { n: n }))) + '</p><div class="ps-cut"></div><p class="ps-d">' + esc(T.hero.date) + '<br><b>17:15 hrs</b></p><p class="ps-p">' + esc(CONTENT.venue.name) + '<br>' + esc(CONTENT.venue.address) + '</p>' +
+        (si ? '<p class="ps-c">' + esc(WHO ? who().join(' · ') : (n === 1 ? P.one : fmt(P.many, { n: n }))) + '</p><div class="ps-cut"></div><p class="ps-d">' + esc(T.hero.date) + '<br><b>17:30 hrs</b></p><p class="ps-p">' + esc(CONTENT.venue.name) + '<br>' + esc(CONTENT.venue.address) + '</p>' +
           '<a class="btn btn-primary" target="_blank" rel="noopener" href="' + esc($('#btnGcal').href) + '">' + esc(P.cal) + '</a><a class="btn btn-ghost" target="_blank" rel="noopener" href="' + esc($('#btnGmaps').href) + '">' + esc(P.map) + '</a>' : '<p class="ps-p">' + esc(P.noText) + '</p>') +
         '<a class="btn btn-ghost" target="_blank" rel="noopener" href="' + esc(wa.href) + '">' + esc(P.wa) + '</a><button type="button" class="mp-cancel" id="psEdit">' + esc(P.edit) + '</button><button type="button" class="ps-more" id="psMore">' + esc(P.more) + ' ↓</button>';
       form.hidden = true; pass.hidden = false; $('.reply-lead').hidden = true;
@@ -1821,7 +1828,7 @@ const CONTENT = {
       waTxt.textContent = ok ? T.rsvp.waAlso : T.rsvp.send;
       if (ok) showPass();
     };
-    const snapshot = () => JSON.stringify({ k: CODE, c: CODE, asiste: asiste, cuantos: asiste === 'si' ? (GROUP ? count : 1) : 0, quienes: asiste === 'si' && WHO ? who().join(', ') : '', dieta: $('#rsvpDieta').value.trim(), mensaje: $('#rsvpComentario').value.trim() });
+    const snapshot = () => JSON.stringify({ k: CODE, c: CODE, asiste: asiste, cuantos: asiste === 'si' ? (GROUP ? count : 1) : 0, quienes: asiste === 'si' && WHO ? who().join(', ') : '', dieta: asiste === 'si' ? $('#rsvpDieta').value.trim() : '', mensaje: $('#rsvpComentario').value.trim() });
     saveBtn.addEventListener('click', () => {
       if (!asiste) { hint.textContent = T.rsvp.needChoice; return; }
       if (asiste === 'si' && WHO && !count) { hint.textContent = T.rsvp.whoNone; return; }

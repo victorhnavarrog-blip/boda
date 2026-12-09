@@ -26,12 +26,12 @@ END:VTIMEZONE
 BEGIN:VEVENT
 UID:matrimonio-yocelyn-victor-20270410@invitacion
 DTSTAMP:20261026T000000Z
-DTSTART;TZID=America/Santiago:20270410T171500
+DTSTART;TZID=America/Santiago:20270410T173000
 DTEND;TZID=America/Santiago:20270411T013000
 SUMMARY:Matrimonio de Yocelyn & Víctor
 LOCATION:Centro de Eventos Piano Piano\, Lonquén Sur 20900\, Talagante\, C
  hile
-DESCRIPTION:Recepción a las 17:15 hrs. Ceremonia y celebración en Centro 
+DESCRIPTION:Recepción a las 17:30 hrs. Ceremonia y celebración en Centro 
  de Eventos Piano Piano.
 STATUS:CONFIRMED
 TRANSP:OPAQUE
